@@ -2,10 +2,16 @@ use rand::Rng;
 use std::{cmp::Ordering, io};
 
 fn main() {
-    println!("Guess the number!");
     let secret_number = rand::thread_rng().gen_range(1..=100);
 
+    let mut count = 0;
+    println!("GUESSING GAME!");
+    println!("Guess the secret number in 5 tries.");
     loop {
+        if count >= 5 {
+            println!("You Lost!");
+            return;
+        }
         println!("Please input your guess: ");
         let mut guess = String::new();
         io::stdin()
@@ -16,7 +22,6 @@ fn main() {
             Ok(num) => num,
             Err(_) => continue,
         };
-
         println!("You guessed: {guess}");
 
         match guess.cmp(&secret_number) {
@@ -27,5 +32,6 @@ fn main() {
                 break;
             }
         }
+        count = count + 1;
     }
 }
